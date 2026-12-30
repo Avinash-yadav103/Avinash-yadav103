@@ -122,7 +122,11 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
   <img width="100%" src="./assets/github-overview.svg" alt="Public GitHub repository statistics and primary programming languages">
 </p>
 
-[View live contributions on GitHub](https://github.com/Avinash-yadav103#js-contribution-activity) · [View contribution streak](https://streak-stats.demolab.com/?user=Avinash-yadav103&theme=tokyonight)
+<p align="center">
+  <img width="100%" src="./assets/contribution-streak.svg" alt="Total GitHub contributions, current contribution streak and longest contribution streak">
+</p>
+
+[View live contributions on GitHub](https://github.com/Avinash-yadav103#js-contribution-activity)
 
 ### Contribution animation
 
