@@ -1,0 +1,33 @@
+name: Refresh profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 4 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate-profile-cards.mjs
+      - .github/workflows/profile-cards.yml
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate from public GitHub API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/generate-profile-cards.mjs
+      - name: Commit only updated cards
+        run: |
+          git add assets/github-overview.svg assets/repository-milestones.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile cards"
+          git push origin HEAD:main
