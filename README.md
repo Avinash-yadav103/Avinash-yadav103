@@ -1,5 +1,7 @@
 <div align="center">
-  <img src="./assets/profile-banner.svg" alt="Avinash Yadav — AI engineering, full-stack development and product development" width="100%">
+  <img src="https://repository-images.githubusercontent.com/588181932/e36ec678-7984-4cdd-8e4c-a3932772ff8e" alt="Profile banner" width="100%">
+  <h1>Hi, I\'m Avinash Yadav</h1>
+  <p><strong>AI Engineering · Full-Stack Development · Product Development</strong></p>
 
   <a href="https://avinash-yadav103.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Explore-0F766E?style=for-the-badge&logo=GoogleChrome&logoColor=white"></a>
   <a href="https://www.linkedin.com/in/avinash-yadav-238785270/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
