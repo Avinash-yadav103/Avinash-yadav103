@@ -1,30 +1,34 @@
 <div align="center">
   <img src="https://repository-images.githubusercontent.com/588181932/e36ec678-7984-4cdd-8e4c-a3932772ff8e" alt="Profile banner" width="100%">
-  <h1>Hi, I'm Avinash Yadav</h1>
-  <p><strong>AI Engineering · Full-Stack Development · Product Development</strong></p>
+  <h1>Hey there, I'm Avinash Yadav! ✦</h1>
+  <p><em>Developer by day, curious problem-solver by night.</em></p>
+  <p>Full-Stack Development · AI/ML · Building Things That Matter</p>
 
-  <a href="https://avinash-yadav103.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Explore-0F766E?style=for-the-badge&logo=GoogleChrome&logoColor=white"></a>
-  <a href="https://www.linkedin.com/in/avinash-yadav-238785270/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:avinash.yadav02102004@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-334155?style=for-the-badge&logo=gmail&logoColor=white"></a>
-  <a href="https://github.com/user-attachments/files/20723932/Resume-Avinash-New.pdf"><img alt="Resume" src="https://img.shields.io/badge/Resume-View-6366F1?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+  <a href="https://avinash-yadav103.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Explore-8B5CF6?style=for-the-badge&logo=GoogleChrome&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/avinash-yadav-238785270/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-6366F1?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="mailto:avinash.yadav02102004@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-DB7093?style=for-the-badge&logo=gmail&logoColor=white"></a>
+  <a href="https://github.com/user-attachments/files/20723932/Resume-Avinash-New.pdf"><img alt="Resume" src="https://img.shields.io/badge/Resume-View-64748B?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
 
-  <p><img src="https://komarev.com/ghpvc/?username=avinash-yadav103&label=Profile%20views&color=0F766E&style=flat-square" alt="Profile views"> <a href="https://github.com/Avinash-yadav103?tab=followers"><img src="https://img.shields.io/github/followers/Avinash-yadav103?label=Followers&style=flat-square&color=6366F1" alt="GitHub followers"></a></p>
+  <p><img src="https://komarev.com/ghpvc/?username=avinash-yadav103&label=Profile%20views&color=8B5CF6&style=flat-square" alt="Profile views"> <a href="https://github.com/Avinash-yadav103?tab=followers"><img src="https://img.shields.io/github/followers/Avinash-yadav103?label=Followers&style=flat-square&color=6366F1" alt="GitHub followers"></a></p>
 </div>
 
-## About me
+## ✦ About me
 
-I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (2023–2027) working across AI/ML, full-stack software, and product development. I enjoy turning research ideas into practical applications — from intelligent agents and computer vision systems to automation platforms.
+<img align="right" src="https://raw.githubusercontent.com/SupianIDz/SupianIDz/main/coding.gif" alt="Animated coding scene" width="310">
 
-| Focus | What I'm working on |
-|:--|:--|
-| **Agentic AI & GenAI** | Multi-agent orchestration, RAG, LLM-powered applications, evaluation |
-| **Applied ML** | Computer vision, multimodal learning, NLP, model inference |
-| **Product engineering** | Scalable web applications, APIs, real-time systems, workflow automation |
-| **Entrepreneurship** | Building [GoFluid](https://gofluid.in/), exploring AI-powered business workflows |
+I'm **Avinash**, a Computer Science student at Bennett University (2023–2027), who loves building things and figuring out how they work.
 
-**Currently exploring:** reliable AI agents, model deployment, MLOps, and production-ready AI systems.
+- 🎮 I enjoy technology, gaming and creating new experiences.
+- 💻 I build full-stack applications, AI agents and automation tools.
+- 🌱 Currently exploring computer vision, GenAI, model deployment and MLOps.
+- 🚀 Building [GoFluid](https://gofluid.in/) and turning side projects into real products.
+- 🌙 Fun fact: I sleep a lot (when I'm not debugging).
 
-## Selected projects
+<em>One project, one bug, one level at a time.</em>
+
+<br clear="both">
+
+## ✦ Projects
 
 | Project | Overview | Technologies |
 |:--|:--|:--|
@@ -37,7 +41,7 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
 
 [Explore all my public repositories →](https://github.com/Avinash-yadav103?tab=repositories)
 
-## Technology stack
+## ✦ My toolkit
 
 ### AI, machine learning & Python
 
@@ -107,7 +111,7 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
   These are learning interests, rather than claims of production experience.
 </details>
 
-## Highlights
+## ✦ Highlights & achievements
 
 - **Winner — Microsoft AI Innovate Hackathon 2025**, SOULSync
 - **Top 10 — Hackstreet 2.0**
@@ -116,7 +120,7 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
 - **ServiceNow Certified System Administrator**
 - **Meta Front-End Developer Professional Certificate**
 
-## GitHub activity
+## ✦ GitHub activity
 
 <p align="center">
   <img width="100%" src="./assets/github-overview.svg" alt="Public GitHub repository statistics and primary programming languages">
@@ -144,7 +148,7 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
 
 [Official GitHub achievements](https://github.com/Avinash-yadav103?tab=achievements) · These custom milestone cups are separate from official achievements.
 
-## Connect
+## ✦ Let's connect
 
 Interested in AI engineering, open-source collaboration, and building useful products? Let's connect.
 
@@ -156,5 +160,5 @@ Interested in AI engineering, open-source collaboration, and building useful pro
 </p>
 
 <div align="center">
-  <sub>Learn continuously. Build thoughtfully. Share openly.</sub>
+  <sub>Thanks for stopping by! See you in the next commit. ✦</sub>
 </div>
