@@ -24,7 +24,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
         with:
           card: stats
-          options: username=Avinash-yadav103&show_icons=true&locale=en&theme=radical&include_all_commits=true&card_width=460
+          options: username=Avinash-yadav103&show_icons=true&locale=en&theme=radical&include_all_commits=true&card_width=460&disable_animations=true
           path: profile-cards/stats.svg
           token: ${{ github.token }}
           fail_on_error: true
@@ -32,7 +32,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
         with:
           card: top-langs
-          options: username=Avinash-yadav103&layout=compact&langs_count=8&theme=radical&card_width=460
+          options: username=Avinash-yadav103&layout=compact&langs_count=8&theme=radical&card_width=460&disable_animations=true
           path: profile-cards/top-langs.svg
           token: ${{ github.token }}
           fail_on_error: true
