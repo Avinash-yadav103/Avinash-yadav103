@@ -1,0 +1,34 @@
+name: Refresh contribution streak
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate-contribution-streak.mjs
+      - .github/workflows/contribution-streak.yml
+permissions:
+  contents: write
+concurrency:
+  group: contribution-streak
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculate contribution streak
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/generate-contribution-streak.mjs
+      - name: Publish updated streak card
+        run: |
+          git add assets/contribution-streak.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh contribution streak card"
+          git pull --rebase origin main
+          git push origin HEAD:main
