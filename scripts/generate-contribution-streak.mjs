@@ -71,14 +71,10 @@ function fmtDate(date){
   return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
 }
 export function render(stats){
-  const {current,longest,total,activeDays,bestStart,bestEnd,currentStart,currentEnd,start,last}=stats;
+  const {current,longest,total,bestStart,bestEnd,currentStart,currentEnd,start,last}=stats;
   const range=(a,b)=>a?fmtDate(a)+' – '+fmtDate(b):'No active streak';
-  const cells=[
-    ['TOTAL CONTRIBUTIONS',total.toLocaleString('en-US'),'Across calendar history','#BFA7F9'],
-    ['CURRENT STREAK',current+' days',range(currentStart,currentEnd),'#F7A8CB'],
-    ['LONGEST STREAK',longest+' days',range(bestStart,bestEnd),'#F6CA9C']
-  ];
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="'+esc('GitHub contributions — '+total+' total, '+current+' day current streak, '+longest+' day longest streak')+'"><title>GitHub contribution streaks</title><rect x="1" y="1" width="898" height="208" rx="17" fill="#21192F" stroke="#5D436C"/><g font-family="Arial,Helvetica,sans-serif"><text x="30" y="32" fill="#F7A8CB" font-size="15" font-weight="700" letter-spacing="2">CONTRIBUTION STREAKS</text>'+cells.map(([label,value,detail,color],i)=>{const x=28+i*284;return '<g transform="translate('+x+' 47)"><rect width="276" height="119" rx="11" fill="#302343"/><text x="138" y="26" text-anchor="middle" fill="#D9C4E8" font-size="12" font-weight="700">'+esc(label)+'</text><text x="138" y="68" text-anchor="middle" fill="'+color+'" font-size="34" font-weight="700">'+esc(value)+'</text><text x="138" y="93" text-anchor="middle" fill="#E2D2EC" font-size="12">'+esc(detail)+'</text></g>'}).join('')+'<text x="30" y="192" fill="#C7B4D1" font-size="12">'+esc('Publicly visible GitHub calendar · '+activeDays+' active days · '+fmtDate(start)+' to '+fmtDate(last))+'</text></g></svg>\n';
+  const t=(x,y,s,size=14,fill='#c9d1d9',bold=false)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle"${bold?' font-weight="600"':''}>${esc(s)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="175" viewBox="0 0 900 175" role="img" aria-label="${esc('GitHub contributions: '+total+' total, '+current+' day current streak, '+longest+' day longest streak')}"><title>GitHub contribution streak</title><rect x="1" y="1" width="898" height="173" rx="8" fill="#161b22" stroke="#30363d"/><g font-family="Arial,Helvetica,sans-serif"><path d="M300 40V146M600 40V146" stroke="#30363d"/>${t(150,54,total.toLocaleString('en-US'),29,'#e6edf3',true)}${t(150,82,'Total contributions',15,'#c9d1d9',true)}${t(150,108,range(start,last),12,'#8b949e')}<circle cx="450" cy="58" r="41" fill="none" stroke="#c6a0e4" stroke-width="3"/><path d="M450 16c-3 6-6 8-6 12 0 4 3 7 6 7s6-3 6-7c0-4-4-8-6-12Z" fill="#c6a0e4"/>${t(450,63,current,29,'#e6edf3',true)}${t(450,80,'days',11,'#8b949e')}${t(450,112,'Current streak',15,'#c6a0e4',true)}${t(450,134,range(currentStart,currentEnd),12,'#8b949e')}${t(750,54,longest+' days',29,'#e6edf3',true)}${t(750,82,'Longest streak',15,'#c9d1d9',true)}${t(750,108,range(bestStart,bestEnd),12,'#8b949e')}${t(450,160,'Public contribution history',11,'#8b949e')}</g></svg>\n`;
 }
 async function load(){
   const start=await getStart(),today=iso(Date.now()),days=new Map();

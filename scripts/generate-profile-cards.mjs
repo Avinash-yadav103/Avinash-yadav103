@@ -1,29 +1,30 @@
 import fs from 'node:fs';
 const username = 'Avinash-yadav103';
-const colors = ['#F1E05A','#3572A5','#3178C6','#E34C26','#DA5B0B','#563D7C','#F34B7D','#00ADD8','#94A3B8'];
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const text = (x,y,s,size=15,fill='#E2D2EC',extra='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
-const svg = (w,h,title,body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#21192F"/><stop offset="1" stop-color="#171321"/></linearGradient></defs><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="17" fill="url(#bg)" stroke="#5D436C"/><g font-family="Arial,Helvetica,sans-serif">${body}</g></svg>\n`;
+const languageColors = {
+  JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#563d7c',
+  Python:'#3572a5', 'Jupyter Notebook':'#da5b0b', 'C++':'#f34b7d',
+  C:'#555555', Java:'#b07219', Go:'#00add8', Rust:'#dea584', Shell:'#89e051',
+  PHP:'#4f5d95', Dart:'#00b4ab', 'Other / unspecified':'#6e7681'
+};
 export function render(data) {
-  const langs = Object.entries(data.languages).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  const top = langs.slice(0,8);
-  const other = data.total - top.reduce((sum,[,n])=>sum+n,0);
-  const rows = [...top,...(other>0?[['Other / unspecified',other]]:[])];
-  const metrics = [['PUBLIC REPOSITORIES',data.total],['STARRED REPOSITORIES',data.starred],['PYTHON REPOSITORIES',data.languages.Python||0]];
-  const overview = svg(900,300,'GitHub public repository statistics',
-    text(30,36,'GITHUB OVERVIEW',15,'#F7A8CB','font-weight="700" letter-spacing="2"')+
-    metrics.map(([label,num],i)=>{const y=72+i*72;return `<rect x="28" y="${y}" width="315" height="63" rx="10" fill="#302343"/>`+text(44,y+20,label,12,'#D6C1E8','font-weight="700"')+text(44,y+49,num,29,'#F8FAFC','font-weight="700"')}).join('')+
-    text(376,36,'PRIMARY LANGUAGES',15,'#F7A8CB','font-weight="700" letter-spacing="2"')+
-    rows.map(([label,n],i)=>{const y=64+i*23;return text(376,y+10,label,13,'#E9DDF1')+`<rect x="565" y="${y}" width="270" height="10" rx="5" fill="#473556"/><rect x="565" y="${y}" width="${Math.round(270*n/Math.max(data.total,1))}" height="10" rx="5" fill="${colors[i]}"/>`+text(869,y+10,n,13,'#E9DDF1','text-anchor="end"')}).join('')+
-    text(376,285,'Counts by repository primary language, not code volume.',11,'#C7B4D1')
-  );
-  const thresholds=[['REPOSITORIES',data.total,50,'Builder'],['STARRED REPOS',data.starred,20,'Community'],['PYTHON REPOS',data.languages.Python||0,10,'Python'],['LANGUAGE GROUPS',langs.length,5,'Versatility']];
-  const cups = thresholds.map(([label,n,goal,name],i)=>{
-    const x=19+i*220,earned=n>=goal,color=earned?['#F6CA9C','#EAA9D3','#BFA7F9','#CFB1F9'][i]:'#A591B0';
-    return `<g transform="translate(${x} 50)"><rect width="202" height="170" rx="12" fill="#302343"/><circle cx="101" cy="43" r="29" fill="${color}" opacity=".12"/><g transform="translate(101 43)" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-12 -14H12V-2C12 5 7 10 0 10S-12 5 -12 -2Z" fill="${color}" fill-opacity=".2"/><path d="M-12 -10H-21V-5Q-21 4 -12 4M12 -10H21V-5Q21 4 12 4M0 10V19M-9 19H9"/></g>`+text(101,91,name,19,'#F1F5F9','font-weight="700" text-anchor="middle"')+text(101,116,label,11,'#D9C4E8','text-anchor="middle" letter-spacing=".5"')+text(101,143,n+' / '+goal,20,color,'font-weight="700" text-anchor="middle"')+text(101,160,earned?'MILESTONE MET':'IN PROGRESS',10,color,'text-anchor="middle"')+'</g>';
-  }).join('');
-  const trophy = svg(900,252,'Custom repository milestones, not official GitHub achievements',text(30,31,'REPOSITORY MILESTONES',15,'#F7A8CB','letter-spacing="2" font-weight="700"')+cups+text(30,240,'Custom goals derived from public repository data; not official GitHub badges.',11,'#C7B4D1'));
-  return {overview,trophy};
+  const langs=Object.entries(data.languages).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,7);
+  const other=data.total-langs.reduce((sum,[,n])=>sum+n,0);
+  const rows=[...langs,...(other>0?[['Other / unspecified',other]]:[])];
+  const color=label=>languageColors[label]||'#8b949e';
+  const panel=(x,w)=>`<rect x="${x}" y="1" width="${w}" height="204" rx="8" fill="#161b22" stroke="#30363d"/>`;
+  const tx=(x,y,s,size=15,fill='#c9d1d9',attr='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${attr}>${esc(s)}</text>`;
+  const icons=[
+    '<path d="M3 2h11v11H4a2 2 0 0 1-2-2V3a1 1 0 0 1 1-1Zm1 9h10M5 4v5"/>',
+    '<path d="m8 1 2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.5.9-4.9L.8 6.2l5-.6Z"/>',
+    '<path d="m5 4-4 4 4 4m6-8 4 4-4 4m-2-10-2 12"/>'
+  ];
+  let offset=444;
+  const segments=rows.map(([label,n],i)=>{const end=i===rows.length-1?868:offset+424*n/Math.max(data.total,1);const out=`<rect x="${offset}" y="60" width="${Math.max(0,end-offset)}" height="10" fill="${color(label)}"/>`;offset=end;return out;}).join('');
+  const labels=rows.map(([label,n],i)=>{const x=444+Math.floor(i/4)*218,y=96+(i%4)*23;return `<circle cx="${x+5}" cy="${y-4}" r="5" fill="${color(label)}"/>`+tx(x+17,y,label,12)+tx(x+207,y,(100*n/Math.max(data.total,1)).toFixed(1)+'%',12,'#8b949e','text-anchor="end"');}).join('');
+  const metrics=[['Public repositories',data.total],['Repos with stars',data.starred],['Python repositories',data.languages.Python||0]];
+  const overview=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="206" viewBox="0 0 900 206" role="img" aria-label="GitHub public repository stats and primary languages"><title>GitHub stats and languages</title><defs><clipPath id="langBar"><rect x="444" y="60" width="424" height="10" rx="5"/></clipPath></defs>${panel(1,405)}${panel(418,481)}<g font-family="Arial,Helvetica,sans-serif">${tx(24,33,'GitHub stats',20,'#e6edf3','font-weight="600"')}${tx(440,33,'Top languages',20,'#e6edf3','font-weight="600"')}${metrics.map(([label,n],i)=>{const y=72+i*37;return `<g transform="translate(25 ${y-13})" stroke="#c6a0e4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[i]}</g>`+tx(50,y,label,15)+tx(380,y,n,16,'#e6edf3','font-weight="600" text-anchor="end"');}).join('')}${tx(24,185,'Public repositories only',11,'#8b949e')}<g clip-path="url(#langBar)">${segments}</g>${labels}${tx(444,191,'Share of repositories by primary language',11,'#8b949e')}</g></svg>\n`;
+  return {overview};
 }
 async function fetchPublic() {
   const all=[];
@@ -40,8 +41,7 @@ async function fetchPublic() {
 }
 if(process.argv[1] && import.meta.url.endsWith('/'+process.argv[1].split('/').pop())){
   const data=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2],'utf8')):await fetchPublic();
-  const {overview,trophy}=render(data);
+  const {overview}=render(data);
   fs.mkdirSync('assets',{recursive:true});
   fs.writeFileSync('assets/github-overview.svg',overview);
-  fs.writeFileSync('assets/repository-milestones.svg',trophy);
 }

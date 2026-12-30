@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://repository-images.githubusercontent.com/588181932/e36ec678-7984-4cdd-8e4c-a3932772ff8e" alt="Original profile banner" width="100%">
-  <img src="./assets/anime-nameplate.svg" width="100%" alt="Avinash Yadav — the late-night developer">
+  <h1>Hey, I'm Avinash Yadav!</h1>
 
   <p><em>Full-stack developer • AI enthusiast • Gamer • Product builder</em></p>
 
@@ -169,33 +169,23 @@
 - **ServiceNow Certified System Administrator**
 - **Meta Front-End Developer Professional Certificate**
 
-## 05 — Activity log / 活動記録
+## 05 — GitHub activity
 
-<p align="center">
-  <img width="100%" src="./assets/github-overview.svg" alt="Public GitHub repository statistics and primary programming languages">
-</p>
-
-<p align="center">
-  <img width="100%" src="./assets/contribution-streak.svg" alt="Total GitHub contributions, current contribution streak and longest contribution streak">
-</p>
-
-[View live contributions on GitHub](https://github.com/Avinash-yadav103#js-contribution-activity)
-
-### Pac-Man contribution trail
+<div align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/main/assets/github-overview.svg" alt="GitHub stats and top languages">
+  <img width="100%" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/main/assets/contribution-streak.svg" alt="Total contributions, current streak and longest streak">
+</div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
-  <img width="100%" alt="Animated Pac-Man contribution graph" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
+  <img width="100%" alt="Pac-Man contribution animation" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
 </picture>
 
-### Milestone trophies
-
-<p align="center">
-  <img width="100%" src="./assets/repository-milestones.svg" alt="Custom milestone cups for public repositories, starred repositories, Python repositories and language diversity">
-</p>
-
-[Official GitHub achievements](https://github.com/Avinash-yadav103?tab=achievements) · These custom milestone cups are separate from official achievements.
+<div align="center">
+  <a href="https://github.com/Avinash-yadav103#js-contribution-activity">Contribution history</a> ·
+  <a href="https://github.com/Avinash-yadav103?tab=achievements">GitHub achievements</a>
+</div>
 
 ## 06 — Connect / つながり
 

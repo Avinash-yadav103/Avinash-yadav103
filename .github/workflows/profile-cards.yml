@@ -25,9 +25,10 @@ jobs:
         run: node scripts/generate-profile-cards.mjs
       - name: Commit only updated cards
         run: |
-          git add assets/github-overview.svg assets/repository-milestones.svg
+          git add assets/github-overview.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh profile cards"
+          git pull --rebase origin main
           git push origin HEAD:main
