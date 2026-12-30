@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://repository-images.githubusercontent.com/588181932/e36ec678-7984-4cdd-8e4c-a3932772ff8e" alt="Profile banner" width="100%">
-  <h1>Hi, I\'m Avinash Yadav</h1>
+  <h1>Hi, I'm Avinash Yadav</h1>
   <p><strong>AI Engineering · Full-Stack Development · Product Development</strong></p>
 
   <a href="https://avinash-yadav103.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Explore-0F766E?style=for-the-badge&logo=GoogleChrome&logoColor=white"></a>
@@ -118,12 +118,11 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
 
 ## GitHub activity
 
-<div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Avinash-yadav103&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="GitHub statistics">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Avinash-yadav103&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Languages used in public repositories">
-  <br>
-  <img width="85%" src="https://streak-stats.demolab.com?user=Avinash-yadav103&theme=tokyonight&hide_border=true" alt="GitHub contribution streak">
-</div>
+<p align="center">
+  <img width="100%" src="./assets/github-overview.svg" alt="Public GitHub repository statistics and primary programming languages">
+</p>
+
+[View live contributions on GitHub](https://github.com/Avinash-yadav103#js-contribution-activity) · [View contribution streak](https://streak-stats.demolab.com/?user=Avinash-yadav103&theme=tokyonight)
 
 ### Contribution animation
 
@@ -133,13 +132,13 @@ I'm **Avinash Yadav**, a B.Tech Computer Science student at Bennett University (
   <img width="100%" alt="Animated Pac-Man contribution graph" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
 </picture>
 
-<details>
-  <summary><strong>Community trophy visualisation</strong></summary>
+### Repository milestones
 
-  <p align="center"><img src="https://github-profile-trophy.vercel.app/?username=Avinash-yadav103&theme=tokyonight&no-frame=true&margin-w=8&column=4" alt="Unofficial community-generated GitHub trophies"></p>
+<p align="center">
+  <img width="100%" src="./assets/repository-milestones.svg" alt="Custom milestone cups for public repositories, starred repositories, Python repositories and language diversity">
+</p>
 
-  These generated trophy cards are separate from GitHub's official profile achievements.
-</details>
+[Official GitHub achievements](https://github.com/Avinash-yadav103?tab=achievements) · These custom milestone cups are separate from official achievements.
 
 ## Connect
 
