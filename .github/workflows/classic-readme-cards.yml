@@ -1,0 +1,83 @@
+name: Refresh classic README stats and trophies
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/classic-readme-cards.yml
+permissions:
+  contents: read
+concurrency:
+  group: classic-readme-cards
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate classic stats
+        uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
+        with:
+          card: stats
+          options: username=Avinash-yadav103&show_icons=true&locale=en&theme=radical&include_all_commits=true&card_width=460
+          path: profile-cards/stats.svg
+          token: ${{ github.token }}
+          fail_on_error: true
+      - name: Generate top languages
+        uses: stats-organization/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
+        with:
+          card: top-langs
+          options: username=Avinash-yadav103&layout=compact&langs_count=8&theme=radical&card_width=460
+          path: profile-cards/top-langs.svg
+          token: ${{ github.token }}
+          fail_on_error: true
+      - name: Generate Ryo-ma trophies
+        uses: ryo-ma/github-profile-trophy@43736b50a82fca73c8df1c81abb40aa03519975c
+        with:
+          username: Avinash-yadav103
+          output_path: profile-cards/trophy.svg
+          theme: onedark
+          token: ${{ github.token }}
+      - name: Validate SVG cards
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for name in ('stats.svg', 'top-langs.svg', 'trophy.svg'):
+              p = Path('profile-cards') / name
+              root = ET.parse(p).getroot()
+              assert root.tag.split('}')[-1] == 'svg', name
+              assert p.stat().st_size > 500, name
+              assert not any(el.tag.split('}')[-1].lower() in ('script','foreignobject') for el in root.iter()), name
+              print(name, p.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classic-cards
+          path: profile-cards/*.svg
+          if-no-files-found: error
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: classic-cards
+          path: profile-cards
+      - name: Update profile cards if changed
+        run: |
+          git add profile-cards/stats.svg profile-cards/top-langs.svg profile-cards/trophy.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh classic GitHub stats and trophy cards"
+          git pull --rebase origin main
+          git push origin HEAD:main
