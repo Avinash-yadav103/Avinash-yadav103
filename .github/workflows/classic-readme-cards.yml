@@ -43,6 +43,16 @@ jobs:
           output_path: profile-cards/trophy.svg
           theme: onedark
           token: ${{ github.token }}
+      - name: Keep stat labels visible without animation
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for (const file of ['profile-cards/stats.svg', 'profile-cards/top-langs.svg']) {
+            const original = fs.readFileSync(file, 'utf8');
+            const visible = original.replace(/\.stagger\s*\{[^}]*\}/g, '.stagger { opacity: 1; animation: none; }');
+            fs.writeFileSync(file, visible);
+          }
+          JS
       - name: Validate SVG cards
         run: |
           python - <<'PY'

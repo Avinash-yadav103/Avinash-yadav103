@@ -49,10 +49,7 @@
       font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
       fill: #a9fef7;
     }
-    .stagger {
-      opacity: 0;
-      animation: fadeInAnimation 0.3s ease-in-out forwards;
-    }
+    .stagger { opacity: 1; animation: none; }
     #rect-mask rect{
       animation: slideInAnimation 1s ease-in-out forwards;
     }

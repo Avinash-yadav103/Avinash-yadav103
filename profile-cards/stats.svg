@@ -28,10 +28,7 @@
       /* Selector detects Firefox */
       .stat { font-size:12px; }
     }
-    .stagger {
-      opacity: 0;
-      animation: fadeInAnimation 0.3s ease-in-out forwards;
-    }
+    .stagger { opacity: 1; animation: none; }
     .rank-text {
       font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
