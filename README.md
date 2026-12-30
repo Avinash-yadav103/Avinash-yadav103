@@ -171,21 +171,52 @@
 
 ## 05 — GitHub activity
 
-<div align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/main/assets/github-overview.svg" alt="GitHub stats and top languages">
-  <img width="100%" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/main/assets/contribution-streak.svg" alt="Total contributions, current streak and longest streak">
-</div>
+<br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
-  <img width="100%" alt="Pac-Man contribution animation" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
-</picture>
+### GitHub stats & top languages
+
+<p align="center">
+  <img width="47%" src="./profile-cards/stats.svg" alt="Avinash's GitHub stats">
+  &nbsp;&nbsp;
+  <img width="47%" src="./profile-cards/top-langs.svg" alt="Avinash's most used languages">
+</p>
+
+<br>
+
+### Contribution streak
+
+<p align="center">
+  <img width="94%" src="./assets/contribution-streak.svg" alt="Total GitHub contributions, current contribution streak and longest contribution streak">
+</p>
+
+<br>
+
+### GitHub trophies
+
+<p align="center">
+  <a href="https://github.com/ryo-ma/github-profile-trophy">
+    <img width="94%" src="./profile-cards/trophy.svg" alt="GitHub Profile Trophy for Avinash-yadav103">
+  </a>
+</p>
+
+<br>
+
+### Contribution trail
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
+    <img width="94%" alt="Pac-Man contribution animation" src="https://raw.githubusercontent.com/Avinash-yadav103/Avinash-yadav103/output/pacman-contribution-graph.svg">
+  </picture>
+</p>
 
 <div align="center">
   <a href="https://github.com/Avinash-yadav103#js-contribution-activity">Contribution history</a> ·
-  <a href="https://github.com/Avinash-yadav103?tab=achievements">GitHub achievements</a>
+  <a href="https://github.com/Avinash-yadav103?tab=achievements">Official GitHub achievements</a>
 </div>
+
+<br>
 
 ## 06 — Connect / つながり
 
